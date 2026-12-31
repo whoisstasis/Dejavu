@@ -1,0 +1,348 @@
+@font-face {
+  font-family: 'Ioskeley Mono';
+  src: url('/fonts/IoskeleyMono-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Ioskeley Mono';
+  src: url('/fonts/IoskeleyMono-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Ioskeley Mono';
+  src: url('/fonts/IoskeleyMono-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Ioskeley Mono';
+  src: url('/fonts/IoskeleyMono-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Dejavu palette */
+  --primary-100: #cbeafb;
+  --primary-200: #55cbf5;
+  --primary-300: #42a2c4;
+  --primary-400: #307b95;
+  --primary-500: #1f5669;
+  --primary-600: #103340;
+  --primary-700: #03141a;
+
+  --secondary-100: #f2effb;
+  --secondary-200: #d1c7f2;
+  --secondary-300: #af99e8;
+  --secondary-400: #8f6bdd;
+  --secondary-500: #703dc6;
+  --secondary-600: #492684;
+  --secondary-700: #251048;
+
+  --tertiary-100: #eae8f3;
+  --tertiary-200: #c2bedd;
+  --tertiary-300: #9d95c8;
+  --tertiary-400: #796db1;
+  --tertiary-500: #564890;
+  --tertiary-600: #352b5b;
+  --tertiary-700: #16112b;
+
+  --gray-100: #e4e5e7;
+  --gray-200: #bbbdc2;
+  --gray-300: #93979f;
+  --gray-400: #6f7279;
+  --gray-500: #4d5054;
+  --gray-600: #2e2f32;
+  --gray-700: #111113;
+
+  --base: #0c0918;
+  --surface: rgba(22, 17, 43, 0.72);
+
+  --bg-0: rgba(22, 17, 43, 0.85);
+  --bg-1: rgba(22, 17, 43, 0.72);
+  --bg-2: var(--tertiary-600);
+  --bg-3: rgba(86, 72, 144, 0.45);
+  --bg-hover: rgba(157, 149, 200, 0.12);
+  --field: var(--tertiary-600);
+  --btn-bg: var(--tertiary-600);
+  --btn-stroke: var(--primary-200);
+
+  --line: rgba(194, 190, 221, 0.16);
+  --line-strong: rgba(85, 203, 245, 0.45);
+  --ring: rgba(194, 190, 221, 0.14);
+  --ring-strong: rgba(85, 203, 245, 0.35);
+
+  --text-0: var(--gray-100);
+  --text-1: var(--gray-200);
+  --text-2: var(--gray-300);
+  --text-3: var(--gray-400);
+
+  --accent: var(--primary-200);
+  --accent-soft: var(--primary-100);
+  --accent-deep: var(--primary-300);
+  --accent-glow: rgba(85, 203, 245, 0.24);
+  --on-accent: var(--primary-700);
+
+  --bright: var(--primary-100);
+  --on-bright: var(--primary-700);
+
+  --rec: #ff5b5b;
+  --rec-glow: rgba(255, 91, 91, 0.32);
+  --rec-text: #ff6166;
+
+  --gold: #f4c95d;
+
+  --link: var(--primary-200);
+  --link-hover: var(--primary-100);
+
+  --glass: rgba(22, 17, 43, 0.62);
+  --glass-soft: rgba(22, 17, 43, 0.48);
+  --glass-edge: rgba(194, 190, 221, 0.12);
+  --scrim: rgba(12, 9, 24, 0.7);
+  --shadow-pop: 0 18px 42px -14px rgba(0, 0, 0, 0.75);
+  --shadow-float: 0 12px 30px -10px rgba(0, 0, 0, 0.75);
+  --shadow-dialog: 0 24px 60px -18px rgba(0, 0, 0, 0.85);
+  --wave: rgba(209, 199, 242, 0.62);
+  --wave-off: rgba(194, 190, 221, 0.18);
+  --wave-base: rgba(194, 190, 221, 0.08);
+
+  --font-ui: 'Space Grotesk Variable', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Ioskeley Mono', ui-monospace, monospace;
+  --font-display: 'Syne Variable', var(--font-ui);
+
+  --r-sm: 0px;
+  --r-md: 0px;
+  --r-lg: 0px;
+
+  --sidebar-w: 70px;
+  --topbar-h: 60px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+/* Outfit solo en los titulares de página: a tamaños de interfaz se lee peor que Geist, y las
+   duraciones y el timecode dependen de las cifras tabulares de Geist para no bailar. */
+h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--tertiary-300);
+}
+
+body {
+  font-family: var(--font-ui);
+  background: var(--base);
+  color: var(--gray-100);
+  font-size: 15px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow: hidden;
+  user-select: none;
+  cursor: default;
+}
+
+::selection {
+  background: var(--accent-glow);
+  color: var(--text-0);
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+input {
+  font-family: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg,
+a {
+  -webkit-user-drag: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 0;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-feature-settings: 'tnum' 1, 'zero' 1;
+  color: var(--secondary-200);
+}
+
+/* Título de todos los modales (compartir, confirmar, playlist, exportar, actualizar): un solo
+   estilo para que se lean igual. */
+.modal-title {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-0);
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--secondary-200);
+}
+
+/* Deslizador del editor (zoom, ajustes): pista fina y tirador rectangular, como los de volumen. */
+input[type='range'].fader {
+  width: 100%;
+  height: 22px;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+input[type='range'].fader::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 0;
+  background: var(--bg-3);
+}
+/* La rayita interior es la misma de los tiradores de volumen; el tirador nativo no admite
+   pseudo-elementos, así que va como un segundo fondo centrado. */
+input[type='range'].fader::-webkit-slider-thumb {
+  appearance: none;
+  width: 24px;
+  height: 18px;
+  margin-top: -6px;
+  border-radius: 0;
+  background:
+    linear-gradient(var(--bg-3), var(--bg-3)) center / 10px 2px no-repeat,
+    var(--text-0);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+/* Mano abierta sobre el tirador y cerrada mientras se arrastra; la pista sigue con el dedo porque
+   un clic en ella salta al valor. */
+input[type='range'].fader::-webkit-slider-thumb {
+  cursor: grab;
+}
+input[type='range'].fader:active,
+input[type='range'].fader:active::-webkit-slider-thumb {
+  cursor: grabbing;
+}
+input[type='range'].fader:focus-visible {
+  outline: none;
+}
+input[type='range'].fader:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bg-3);
+  border: 3px solid var(--bg-0);
+  border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--bright);
+}
+
+/* Botones de mantener pulsado (src/lib/hold.ts): el relleno crece mientras se mantiene y vuelve
+   rápido al soltar. */
+[data-hold] {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.hold-fill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--rec) 24%, transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.22s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+[data-holding] > .hold-fill {
+  transform: scaleX(1);
+  transition: transform var(--hold-ms) cubic-bezier(0.4, 0, 0.6, 1);
+}
+
+/* Relleno que viaja al botón elegido de un grupo (use:pill). Cada grupo le da su color y radio. */
+[data-pill] {
+  isolation: isolate;
+}
+.slide-pill {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.slide-pill.show {
+  opacity: 1;
+}
+.slide-pill.x.show {
+  transition:
+    opacity 0.15s ease,
+    background-color 0.15s ease,
+    left var(--ds) cubic-bezier(0.5, 0, 0.2, 1),
+    right var(--de) cubic-bezier(0.5, 0, 0.2, 1);
+}
+.slide-pill.y.show {
+  transition:
+    opacity 0.15s ease,
+    background-color 0.15s ease,
+    top var(--ds) cubic-bezier(0.5, 0, 0.2, 1),
+    bottom var(--de) cubic-bezier(0.5, 0, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .slide-pill.show {
+    transition: opacity 0.15s ease;
+  }
+}

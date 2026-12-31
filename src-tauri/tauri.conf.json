@@ -1,0 +1,75 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Dejavu",
+  "version": "1.0.0",
+  "identifier": "com.dejavu.app",
+  "build": {
+    "beforeDevCommand": "pnpm dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "pnpm build",
+    "frontendDist": "../build"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "create": false,
+        "title": "Dejavu",
+        "width": 1366,
+        "height": 768,
+        "minWidth": 1366,
+        "minHeight": 768,
+        "decorations": false,
+        "shadow": true,
+        "visible": false
+      }
+    ],
+    "security": {
+      "csp": null,
+      "assetProtocol": {
+        "enable": true,
+        "scope": [
+          "$APPDATA/clips/*",
+          "$APPDATA/thumbs/*",
+          "$APPDATA/audio/*",
+          "$APPDATA/screenshots/*",
+          "$APPDATA/playlist-covers/*",
+          "$APPDATA/clip-covers/*",
+          "$APPCACHE/artwork/*",
+          "$APPCACHE/artwork-search/*"
+        ]
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "publisher": "whoisstasis",
+    "createUpdaterArtifacts": true,
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "nsis": {
+        "installerHooks": "installer.nsh"
+      },
+      "wix": {
+        "fragmentPaths": ["autostart.wxs"],
+        "componentRefs": ["DejavuAutostart"]
+      }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEJFQjQ2RkU1QjJBQTdCRjcKUldUM2U2cXk1VyswdnZSWjR3U25CdC9OZ1lsMFFrMWZaWHVOY1Q0RHp5NkhFQUk2eWRsaFJiaEcK",
+      "endpoints": [
+        "https://github.com/whoisstasis/Dejavu/releases/latest/download/latest.json"
+      ]
+    }
+  }
+}
